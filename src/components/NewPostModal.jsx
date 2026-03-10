@@ -1,14 +1,19 @@
-import axios from 'axios'
+//import { axios } from 'axios'
 import { useState } from 'react'
 import { Button, Form, Modal } from 'react-bootstrap'
-import { jwtDecode } from 'jwt-decode';
+//import { jwtDecode } from 'jwt-decode';
+import { useDispatch } from 'react-redux';
+import { savePost } from '../features/posts/postsSlice';
 
 export default function NewPostModal( { show, handleClose }){
     const BASE_URL = "https://c8fbccf1-7c4a-4a1b-92e7-2125d448cd01-00-2qevzkh9n21hc.sisko.replit.dev"
     
-    const [postTitle, setPostTitle] = useState("");
+    const dispatch = useDispatch();
     const [postContent, setPostContent] = useState("");
+    //const [postTitle, setPostTitle] = useState("");
+    
 
+    /* 
     const handleSave = () => {
         // Get stored jwt token 
         const token = localStorage.getItem("authToken")
@@ -31,6 +36,13 @@ export default function NewPostModal( { show, handleClose }){
         .catch((error) => {
             console.error("Error", error.message)
         })
+    }
+    */
+
+    const handleSave = (postContent) => {
+        dispatch(savePost(postContent));
+        handleClose();
+        setPostContent("");
     }
 
     return(

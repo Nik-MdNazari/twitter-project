@@ -1,6 +1,7 @@
 import { Button, Col, Row, Image } from 'react-bootstrap'
 import { useEffect, useState } from 'react'
 import { jwtDecode } from 'jwt-decode'
+import axios from 'axios'
 
 export default function ProfilePostCard({ content, post_id }) {
     const pic = "https://pbs.twimg.com/profile_images/1587405892437221376/h167Jlb2_400x400.jpg"
